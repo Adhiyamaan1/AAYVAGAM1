@@ -29,7 +29,9 @@ wheels/
 .installed.cfg
 *.egg
 
-# Whitelist frontend/src/lib
+# Existing rules …
+lib/
+# → Un‑ignore the React lib folder (must come *after* the generic rule)
 !frontend/src/lib/
 !frontend/src/lib/**
 

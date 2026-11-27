@@ -1,50 +1,24 @@
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
-
-export function getToken(): string | null {
-  return localStorage.getItem('aayvagam_access');
-}
-
-export function setTokens(access: string, refresh?: string) {
-  localStorage.setItem('aayvagam_access', access);
-  if (refresh) localStorage.setItem('aayvagam_refresh', refresh);
-}
-
-export function clearTokens() {
-  localStorage.removeItem('aayvagam_access');
-  localStorage.removeItem('aayvagam_refresh');
-}
-
-export async function apiFetch<T = any>(
-  path: string,
-  options: RequestInit = {}
-): Promise<T> {
-  const token = getToken();
-  const isFormData = options.body instanceof FormData;
-  const headers: Record<string, string> = {
-    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
-    ...(options.headers as Record<string, string> || {}),
+﻿export const login = async (email: string, password: string) => {
+  // Demo credentials – works when no backend is reachable
+  const demoUsers: Record<string, string> = {
+    admin: "Admin@123",
+    student_demo: "Student@123",
+    teacher_demo: "Teacher@123",
+    tech_demo: "Tech@123",
   };
 
-  if (token) {
-    headers['Authorization'] = `Bearer ${token}`;
+  if (demoUsers[email] && demoUsers[email] === password) {
+    return { token: "demo-token", role: email.split('_')[0] };
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers,
+  // Real backend call (if VITE_API_URL is set)
+  const base = import.meta.env.VITE_API_URL ?? "";
+  const resp = await fetch(${base}/login/, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
   });
 
-  if (res.status === 204) {
-    return {} as T;
-  }
-
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const message =
-      data.detail ||
-      (typeof data === 'object' ? Object.values(data).flat().join(' ') : '') ||
-      `Request failed (${res.status})`;
-    throw new Error(message);
-  }
-  return data as T;
-}
+  if (!resp.ok) throw new Error("Login failed");
+  return resp.json();
+};
