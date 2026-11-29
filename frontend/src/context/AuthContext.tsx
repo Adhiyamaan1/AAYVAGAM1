@@ -118,6 +118,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const profile = await apiFetch<User>('/auth/profile/');
       setUser(profile);
     } catch {
+      // Don't wipe session on network errors if a valid demo/local session exists
+      const savedDemo = localStorage.getItem('aayvagam_demo_user');
+      if (savedDemo) {
+        try {
+          const parsed = JSON.parse(savedDemo);
+          if (parsed && parsed.role) {
+            setUser(parsed);
+            return;
+          }
+        } catch {}
+      }
       clearTokens();
       setUser(null);
     } finally {

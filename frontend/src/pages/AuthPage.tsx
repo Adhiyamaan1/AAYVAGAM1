@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, GraduationCap, Microscope, ShieldCheck, Users } from 'lucide-react';
 import { Logo } from '../components/Logo';
@@ -33,8 +33,15 @@ export const AuthPage: React.FC = () => {
   const [info, setInfo] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const { login, register } = useAuth();
+  const { user, loading, login, register } = useAuth();
   const navigate = useNavigate();
+
+  // Redirect already-authenticated users away from login page (e.g. browser back)
+  useEffect(() => {
+    if (!loading && user && user.role) {
+      navigate(`/${user.role}`, { replace: true });
+    }
+  }, [user, loading, navigate]);
 
   const redirectForRole = (r: UserRole) => {
     if (r === 'student') navigate('/student');

@@ -205,6 +205,8 @@ export interface ExperimentSubmission {
   student_name: string;
   student_email: string;
   report_text: string;
+  document_name?: string;
+  document_url?: string;
   status: 'submitted' | 'reviewed' | 'graded';
   grade: string;
   feedback: string;

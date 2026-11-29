@@ -810,6 +810,32 @@ export const TeacherDashboard: React.FC = () => {
                   <p className="text-[11px] font-bold text-[#64748B] uppercase mb-1">Student Experiment Observations:</p>
                   {s.report_text}
                 </div>
+                {/* Attached Document / Resource */}
+                {(s.document_name || s.document_url) && (
+                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-blue-50 border border-blue-200">
+                    <span className="text-xs font-bold text-blue-800">📎 Attached:</span>
+                    {s.document_url && s.document_url.startsWith('data:') ? (
+                      <a
+                        href={s.document_url}
+                        download={s.document_name || 'document'}
+                        className="text-xs text-blue-600 font-semibold underline hover:text-blue-800 truncate max-w-[200px]"
+                      >
+                        {s.document_name || 'Download File'}
+                      </a>
+                    ) : s.document_url ? (
+                      <a
+                        href={s.document_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-blue-600 font-semibold underline hover:text-blue-800 truncate max-w-[200px]"
+                      >
+                        {s.document_name || s.document_url}
+                      </a>
+                    ) : (
+                      <span className="text-xs text-[#64748B]">{s.document_name}</span>
+                    )}
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-2 items-center pt-1">
                   <select
                     value={gradeMap[s.id]?.grade ?? (s.grade || 'A+')}

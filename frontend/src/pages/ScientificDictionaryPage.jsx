@@ -518,8 +518,8 @@ export function ScientificDictionaryPage() {
 
         {/* Interactive Deep-Dive Mechanism Modal */}
         {activeModalTerm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E5A75]/60 backdrop-blur-md animate-fadeIn">
-            <div className="bg-white dark:bg-[#FFFFFF] border border-slate-200 dark:border-[#E2E8F0] rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-2 sm:p-4 bg-[#0E5A75]/70 backdrop-blur-md animate-fadeIn overflow-y-auto" onClick={() => setActiveModalTerm(null)}>
+            <div className="bg-white border border-slate-200 rounded-3xl max-w-3xl w-full p-4 sm:p-6 md:p-8 shadow-2xl space-y-4 sm:space-y-6 my-2 sm:my-4 max-h-[95vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
               
               {/* Modal Header */}
               <div className="flex items-start justify-between border-b border-slate-100 dark:border-[#E2E8F0] pb-4">
@@ -546,12 +546,13 @@ export function ScientificDictionaryPage() {
 
               {/* Large Interactive Animation Player */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-mono text-slate-500">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs font-mono text-slate-500 gap-1">
                   <span className="flex items-center gap-1.5 text-emerald-600 font-bold">
                     <Activity className="w-4 h-4 animate-spin" />
-                    LIVE DYNAMIC MOLECULAR & INSTRUMENT ANIMATION
+                    <span className="hidden sm:inline">LIVE DYNAMIC MOLECULAR & INSTRUMENT ANIMATION</span>
+                    <span className="sm:hidden">LIVE ANIMATION</span>
                   </span>
-                  <span>Interactive Controls: Active</span>
+                  <span className="text-[10px] sm:text-xs">Interactive Controls: Active</span>
                 </div>
                 <div className="rounded-2xl overflow-hidden border border-emerald-500/40 shadow-lg">
                   <DictionaryVisualDispatcher
@@ -563,7 +564,7 @@ export function ScientificDictionaryPage() {
               </div>
 
               {/* Bilingual Definitions */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#E6F4FA] border border-slate-200 dark:border-[#E2E8F0] space-y-1">
                   <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider block">
                     English Standard Definition
@@ -611,10 +612,10 @@ export function ScientificDictionaryPage() {
               </div>
 
               {/* Close Button */}
-              <div className="flex justify-end pt-2">
+              <div className="flex justify-end pt-2 sticky bottom-0 bg-white pb-1">
                 <button
                   onClick={() => setActiveModalTerm(null)}
-                  className="px-5 py-2.5 rounded-xl bg-[#0E5A75] hover:bg-[#0095D9] text-white font-bold text-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#0E5A75] hover:bg-[#0095D9] text-white font-bold text-xs shadow-lg"
                 >
                   Close Inspection
                 </button>

@@ -40,6 +40,8 @@ export const StudentDashboard: React.FC = () => {
   const [joinMsg, setJoinMsg] = useState('');
   const [submitAssignmentId, setSubmitAssignmentId] = useState<number | null>(null);
   const [reportText, setReportText] = useState('');
+  const [docFile, setDocFile] = useState<{ name: string; data: string } | null>(null);
+  const [docUrl, setDocUrl] = useState('');
   const [submitMsg, setSubmitMsg] = useState('');
 
   // Profile edit
@@ -74,17 +76,34 @@ export const StudentDashboard: React.FC = () => {
     }
   };
 
+  const handleDocFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      setDocFile({ name: file.name, data: reader.result as string });
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleSubmitAssignment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!submitAssignmentId) return;
     try {
+      const docPayload = docFile
+        ? { document_name: docFile.name, document_url: docFile.data }
+        : docUrl
+        ? { document_name: docUrl.split('/').pop() || 'document', document_url: docUrl }
+        : {};
       await apiFetch('/teachers/submissions/', {
         method: 'POST',
-        body: JSON.stringify({ assignment: submitAssignmentId, report_text: reportText }),
+        body: JSON.stringify({ assignment: submitAssignmentId, report_text: reportText, ...docPayload }),
       });
       setSubmitMsg('Experiment report submitted!');
       setSubmitAssignmentId(null);
       setReportText('');
+      setDocFile(null);
+      setDocUrl('');
       loadOverview();
     } catch (err: any) {
       setSubmitMsg(err.message);
@@ -209,9 +228,32 @@ export const StudentDashboard: React.FC = () => {
                       placeholder="Enter observations, band sizes, CFU/mL calculations, and conclusion..."
                       className="w-full p-3 rounded-xl border border-[#E2EAE5] text-sm"
                     />
+                    {/* Document / Resource Attachment */}
+                    <div className="space-y-2 p-3 rounded-xl bg-[#F8FAF9] border border-[#E2EAE5]">
+                      <p className="text-xs font-bold text-[#17212B]">📎 Attach Document / Resource (optional)</p>
+                      <input
+                        type="file"
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.csv,.txt"
+                        onChange={handleDocFileChange}
+                        className="block w-full text-xs text-[#64748B] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#D9F8E8] file:text-[#0B8F68] hover:file:bg-[#A7F3D0]"
+                      />
+                      {docFile && (
+                        <p className="text-[11px] text-[#0B8F68] font-semibold">✅ {docFile.name} attached</p>
+                      )}
+                      <div className="flex items-center gap-2 text-xs text-[#64748B]">
+                        <span>or paste URL:</span>
+                        <input
+                          type="url"
+                          value={docUrl}
+                          onChange={(e) => setDocUrl(e.target.value)}
+                          placeholder="https://drive.google.com/..."
+                          className="flex-1 px-2 py-1 rounded-lg border border-[#E2EAE5] text-xs"
+                        />
+                      </div>
+                    </div>
                     <div className="flex gap-2">
                       <button type="submit" className="btn-primary px-4 py-2 text-xs">Submit</button>
-                      <button type="button" onClick={() => setSubmitAssignmentId(null)} className="px-3 py-2 text-xs border border-[#E2EAE5] rounded-xl">Cancel</button>
+                      <button type="button" onClick={() => { setSubmitAssignmentId(null); setDocFile(null); setDocUrl(''); }} className="px-3 py-2 text-xs border border-[#E2EAE5] rounded-xl">Cancel</button>
                     </div>
                   </form>
                 )}

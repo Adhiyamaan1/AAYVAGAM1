@@ -313,6 +313,8 @@ function handleLocalRoute<T>(path: string, method: string, body: any): T {
         student_name: 'Kavitha Raman',
         student_email: 'student@aayvagam.edu',
         report_text: body.report_text,
+        document_name: body.document_name || '',
+        document_url: body.document_url || '',
         status: 'submitted',
         grade: '',
         feedback: '',
