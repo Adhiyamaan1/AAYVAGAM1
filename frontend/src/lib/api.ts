@@ -1,4 +1,5 @@
 import initialSeed from './initialData.json';
+import { supabase } from './supabaseClient';
 import type {
   Classroom,
   Subject,

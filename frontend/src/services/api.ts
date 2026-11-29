@@ -1,9 +1,30 @@
 import { apiFetch } from '../lib/api';
+import { supabase } from '../lib/supabaseClient';
 
 export const apiService = {
   async getDictionary(searchQuery = '', selectedLetter = '', selectedCategory = 'All') {
     try {
-      const data = await apiFetch<any[]>('/learning/dictionary/');
+      let data: any[] = [];
+      if (supabase) {
+        try {
+          const { data: supaData } = await supabase.from('dictionary').select('*');
+          if (Array.isArray(supaData) && supaData.length > 0) {
+            data = supaData.map((d: any) => ({
+              id: d.id,
+              term: d.term,
+              definition_en: d.definition || d.definition_en,
+              explanation_ta: d.explanation_ta || '',
+              category: d.category || 'Biotechnology',
+              abbreviation: d.abbreviation || '',
+            }));
+          }
+        } catch {}
+      }
+
+      if (!data.length) {
+        data = await apiFetch<any[]>('/learning/dictionary/');
+      }
+
       if (!Array.isArray(data)) return [];
       return data.filter((item) => {
         const matchesSearch =
