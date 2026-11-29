@@ -1,0 +1,674 @@
+{
+  "subjects": [
+    {
+      "id": 1,
+      "name": "Microbiology",
+      "slug": "microbiology",
+      "description": "Study of microorganisms, aseptic techniques, microbial growth kinetics, and staining methods.",
+      "icon": "microscope",
+      "color": "#0B8F68",
+      "order": 1,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Microbial Techniques & Staining",
+          "description": "Aseptic handling, media preparation, and differential staining.",
+          "order": 1,
+          "subject_id": 1,
+          "topics": [
+            {
+              "id": 1,
+              "title": "Gram Staining & Cell Wall Differentiation",
+              "learning_objectives": [
+                "Differentiate Gram-positive and Gram-negative bacteria",
+                "Understand peptidoglycan retention of crystal violet-iodine complex"
+              ],
+              "content": "Gram staining is a differential staining method developed by Hans Christian Gram. Gram-positive bacteria retain the crystal violet-iodine complex due to a thick peptidoglycan layer, appearing purple. Gram-negative bacteria have a thin peptidoglycan layer and an outer lipid membrane dissolved by alcohol decolorizer, taking up safranin to appear pink/red.",
+              "practical_notes": "Heat-fix smears gently to avoid cell distortion. Decolorize with 95% ethanol for only 10-15 seconds.",
+              "diagram_url": "",
+              "video_url": "",
+              "related_experiments": [
+                "Gram Staining Virtual Practice",
+                "Colony Morphology & CFU Enumeration"
+              ],
+              "order": 1,
+              "created_at": "2026-11-24 17:58:30.603473",
+              "module_id": 1,
+              "materials": []
+            },
+            {
+              "id": 2,
+              "title": "Serial Dilution & Viable Plate Count (CFU/mL)",
+              "learning_objectives": [
+                "Perform 10-fold serial dilutions accurately",
+                "Calculate CFU/mL from countable plates (30-300 colonies)"
+              ],
+              "content": "Viable plate counting estimates the number of living bacterial cells capable of forming colonies on agar media. Samples are serially diluted (10^-1 to 10^-8) and plated via spread or pour plate methods. Only plates with 30-300 colonies are statistically reliable.",
+              "practical_notes": "Always use sterile tips for each dilution step and vortex thoroughly before transferring.",
+              "diagram_url": "",
+              "video_url": "",
+              "related_experiments": [
+                "Colony Counting Virtual Lab"
+              ],
+              "order": 2,
+              "created_at": "2026-11-24 17:58:30.610469",
+              "module_id": 1,
+              "materials": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Biochemistry",
+      "slug": "biochemistry",
+      "description": "Enzymology, metabolic pathways, buffer systems, biomolecular structure, and spectrophotometry.",
+      "icon": "flask",
+      "color": "#10B981",
+      "order": 2,
+      "modules": [
+        {
+          "id": 2,
+          "title": "Buffers, Enzymes & Spectroscopy",
+          "description": "Quantitative biochemical assays and enzyme kinetics.",
+          "order": 1,
+          "subject_id": 2,
+          "topics": [
+            {
+              "id": 3,
+              "title": "Beer-Lambert Law & UV-Vis Spectrophotometry",
+              "learning_objectives": [
+                "Apply A = epsilon * c * l to determine biomolecule concentration",
+                "Construct standard calibration curves"
+              ],
+              "content": "UV-Visible spectrophotometry measures light absorbance by chromophores in solution. Nucleic acids absorb maximally at 260 nm, while proteins absorb at 280 nm due to aromatic amino acids (Trp, Tyr). The A260/A280 ratio assesses nucleic acid purity (~1.8 for pure DNA).",
+              "practical_notes": "Always blank the spectrophotometer with the exact buffer used to dissolve the sample.",
+              "diagram_url": "",
+              "video_url": "",
+              "related_experiments": [
+                "Protein Estimation by Bradford Assay"
+              ],
+              "order": 1,
+              "created_at": "2026-11-24 17:58:30.620483",
+              "module_id": 2,
+              "materials": []
+            },
+            {
+              "id": 4,
+              "title": "Michaelis-Menten Enzyme Kinetics",
+              "learning_objectives": [
+                "Determine Km and Vmax from initial reaction velocities",
+                "Analyze competitive vs non-competitive inhibition"
+              ],
+              "content": "Enzymes lower activation energy without being consumed. The Michaelis-Menten equation v0 = (Vmax[S]) / (Km + [S]) describes hyperbolic saturation kinetics where Km is the substrate concentration at half-maximal velocity.",
+              "practical_notes": "Measure initial velocity (v0) during the linear phase where less than 10% of substrate is consumed.",
+              "diagram_url": "",
+              "video_url": "",
+              "related_experiments": [
+                "Amylase Activity Assay"
+              ],
+              "order": 2,
+              "created_at": "2026-11-24 17:58:30.628483",
+              "module_id": 2,
+              "materials": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Molecular Biology",
+      "slug": "molecular-biology",
+      "description": "DNA replication, transcription, translation, PCR amplification, cloning, and gene regulation.",
+      "icon": "dna",
+      "color": "#059669",
+      "order": 3,
+      "modules": [
+        {
+          "id": 3,
+          "title": "Nucleic Acid Amplification & Analysis",
+          "description": "PCR, agarose gel electrophoresis, and recombinant DNA.",
+          "order": 1,
+          "subject_id": 3,
+          "topics": [
+            {
+              "id": 5,
+              "title": "Polymerase Chain Reaction (PCR)",
+              "learning_objectives": [
+                "Design thermal cycling profiles (Denaturation, Annealing, Extension)",
+                "Calculate primer Tm and reaction master mix volumes"
+              ],
+              "content": "PCR exponentially amplifies a target DNA segment using thermostable Taq polymerase, dNTPs, Mg2+ cofactor, and sequence-specific primers. Each cycle doubles the target amplicon across 25-35 cycles.",
+              "practical_notes": "Prepare master mix on ice and include a No-Template Control (NTC) to detect contamination.",
+              "diagram_url": "",
+              "video_url": "",
+              "related_experiments": [
+                "PCR Amplification & Gel Electrophoresis"
+              ],
+              "order": 1,
+              "created_at": "2026-11-24 17:58:30.638497",
+              "module_id": 3,
+              "materials": []
+            },
+            {
+              "id": 6,
+              "title": "Agarose Gel Electrophoresis",
+              "learning_objectives": [
+                "Separate DNA fragments by size under an electric field",
+                "Estimate fragment sizes using a DNA molecular weight ladder"
+              ],
+              "content": "DNA carries a net negative charge on its phosphate backbone and migrates toward the anode (+). Agarose concentration (0.8%-2.0%) determines pore size and resolution range. Bands are visualized with intercalating dyes under UV or blue light.",
+              "practical_notes": "Wear UV-protective face shield or use blue-light transilluminator with SYBR Safe dye.",
+              "diagram_url": "",
+              "video_url": "",
+              "related_experiments": [
+                "Gel Image Analysis Virtual Lab"
+              ],
+              "order": 2,
+              "created_at": "2026-11-24 17:58:30.644682",
+              "module_id": 3,
+              "materials": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Cell Biology",
+      "slug": "cell-biology",
+      "description": "Eukaryotic and prokaryotic cell architecture, membrane transport, cell cycle, and microscopy.",
+      "icon": "circle-dot",
+      "color": "#0D9488",
+      "order": 4,
+      "modules": [
+        {
+          "id": 4,
+          "title": "Cellular Architecture & Microscopy",
+          "description": "Organelle structure, membrane transport, and mitosis.",
+          "order": 1,
+          "subject_id": 4,
+          "topics": [
+            {
+              "id": 7,
+              "title": "Light Microscopy & Cell Organelle Identification",
+              "learning_objectives": [
+                "Calculate total magnification and numerical aperture",
+                "Identify mitotic stages in onion root tip cells"
+              ],
+              "content": "Bright-field and phase-contrast microscopy enable visualization of cellular structures. Resolution depends on wavelength and numerical aperture (d = 0.61 * lambda / NA).",
+              "practical_notes": "Start focusing with the 10x objective before switching to 40x or 100x oil immersion.",
+              "diagram_url": "",
+              "video_url": "",
+              "related_experiments": [
+                "Mitosis Squash Preparation"
+              ],
+              "order": 1,
+              "created_at": "2026-11-24 17:58:30.654681",
+              "module_id": 4,
+              "materials": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Bioinformatics",
+      "slug": "bioinformatics",
+      "description": "Sequence alignment, BLAST, phylogenetics, protein structure prediction, and biological databases.",
+      "icon": "cpu",
+      "color": "#047857",
+      "order": 5,
+      "modules": [
+        {
+          "id": 5,
+          "title": "Sequence Alignment & Databases",
+          "description": "NCBI, UniProt, BLAST, and multiple sequence alignment.",
+          "order": 1,
+          "subject_id": 5,
+          "topics": [
+            {
+              "id": 8,
+              "title": "BLAST & Pairwise Sequence Alignment",
+              "learning_objectives": [
+                "Interpret E-values, bit scores, and percent identity",
+                "Distinguish global (Needleman-Wunsch) and local (Smith-Waterman) alignments"
+              ],
+              "content": "BLAST (Basic Local Alignment Search Tool) rapidly identifies homologous nucleotide or protein sequences in NCBI databases by finding high-scoring segment pairs (HSPs). Lower E-values indicate higher statistical significance.",
+              "practical_notes": "Use BLASTp for protein queries when searching for distant evolutionary homologs.",
+              "diagram_url": "",
+              "video_url": "",
+              "related_experiments": [
+                "Gene Homology Search Exercise"
+              ],
+              "order": 1,
+              "created_at": "2026-11-24 17:58:30.665027",
+              "module_id": 5,
+              "materials": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Immunology",
+      "slug": "immunology",
+      "description": "Innate and adaptive immunity, antigen-antibody interactions, ELISA, and hybridoma technology.",
+      "icon": "shield",
+      "color": "#16A36A",
+      "order": 6,
+      "modules": [
+        {
+          "id": 6,
+          "title": "Antigen-Antibody Assays",
+          "description": "ELISA, agglutination, and immune response mechanisms.",
+          "order": 1,
+          "subject_id": 6,
+          "topics": [
+            {
+              "id": 9,
+              "title": "Enzyme-Linked Immunosorbent Assay (ELISA)",
+              "learning_objectives": [
+                "Compare Direct, Indirect, Sandwich, and Competitive ELISA",
+                "Quantify antigen concentration from colorimetric absorbance"
+              ],
+              "content": "ELISA utilizes enzyme-conjugated antibodies (e.g., HRP with TMB substrate) to detect and quantify specific antigens or antibodies with high sensitivity and specificity.",
+              "practical_notes": "Wash plates thoroughly between steps to eliminate non-specific background signal.",
+              "diagram_url": "",
+              "video_url": "",
+              "related_experiments": [
+                "Indirect ELISA Simulation"
+              ],
+              "order": 1,
+              "created_at": "2026-11-24 17:58:30.675022",
+              "module_id": 6,
+              "materials": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": 1,
+      "equipment_id": "EQ-BT-001",
+      "name": "Thermal Cycler (PCR Machine)",
+      "category": "Molecular Biology",
+      "location": "Molecular Lab - Bench 2",
+      "status": "available",
+      "image_url": "",
+      "purpose": "Amplifies specific DNA sequences through automated thermal cycling.",
+      "working_principle": "Uses a Peltier-effect heating/cooling block to rapidly cycle between denaturation (~95C), primer annealing (~50-65C), and extension (~72C) temperatures.",
+      "parts_components": [
+        "Peltier thermal block",
+        "Heated lid (105C)",
+        "Touchscreen controller",
+        "96-well sample tray"
+      ],
+      "operating_instructions": [
+        "Verify tubes are tightly capped",
+        "Load balanced wells",
+        "Select program and set heated lid to 105C",
+        "Start run and monitor hold state"
+      ],
+      "applications": [
+        "Gene cloning",
+        "Pathogen detection",
+        "Site-directed mutagenesis"
+      ],
+      "safety_precautions": [
+        "Do not open heated lid during active run",
+        "Allow block to cool before removing tubes"
+      ],
+      "maintenance_info": "Clean sample wells monthly with lint-free swab and 70% ethanol.",
+      "created_at": "2026-11-24 17:58:30.681614"
+    },
+    {
+      "id": 2,
+      "equipment_id": "EQ-BT-002",
+      "name": "UV-Vis Spectrophotometer",
+      "category": "Analytical",
+      "location": "Instrumentation Room",
+      "status": "available",
+      "image_url": "",
+      "purpose": "Measures absorbance and transmittance of UV and visible light through liquid samples.",
+      "working_principle": "Passes monochromatic light (190-1100 nm) through a cuvette; a photodiode measures transmitted intensity to compute absorbance via Beer-Lambert Law.",
+      "parts_components": [
+        "Deuterium & Tungsten lamps",
+        "Monochromator grating",
+        "Cuvette holder",
+        "Photodiode detector"
+      ],
+      "operating_instructions": [
+        "Warm up lamp for 15 minutes",
+        "Set target wavelength (e.g., 260 nm or 595 nm)",
+        "Blank with reference buffer in quartz/plastic cuvette",
+        "Measure sample absorbance"
+      ],
+      "applications": [
+        "DNA/RNA quantification (A260/A280)",
+        "Bradford protein assay",
+        "Bacterial growth OD600"
+      ],
+      "safety_precautions": [
+        "Use quartz cuvettes for UV wavelengths (<340 nm)",
+        "Wipe cuvette optical faces with Kimwipes"
+      ],
+      "maintenance_info": "Calibrate wavelength accuracy every 6 months using holmium oxide filter.",
+      "created_at": "2026-11-24 17:58:30.684615"
+    },
+    {
+      "id": 3,
+      "equipment_id": "EQ-BT-003",
+      "name": "Horizontal Gel Electrophoresis Unit",
+      "category": "Molecular Biology",
+      "location": "Molecular Lab - Bench 4",
+      "status": "available",
+      "image_url": "",
+      "purpose": "Separates DNA/RNA fragments by molecular weight in an agarose gel matrix.",
+      "working_principle": "Applies a DC electric field across a buffer-submerged agarose gel; negatively charged nucleic acids migrate toward the positive anode at rates inversely proportional to log(size).",
+      "parts_components": [
+        "Gel casting tray & combs",
+        "Buffer tank with platinum electrodes",
+        "Safety lid",
+        "DC Power Supply"
+      ],
+      "operating_instructions": [
+        "Cast 1% agarose gel with nucleic acid stain",
+        "Submerge in 1X TAE buffer",
+        "Load DNA ladder and samples with loading dye",
+        "Run at 100V for 40-50 minutes"
+      ],
+      "applications": [
+        "PCR product verification",
+        "Restriction digestion mapping",
+        "Plasmid quality check"
+      ],
+      "safety_precautions": [
+        "Never touch buffer or tank while power is on",
+        "Verify lid interlock before turning on voltage"
+      ],
+      "maintenance_info": "Rinse tank with deionized water after each run to prevent salt buildup.",
+      "created_at": "2026-11-24 17:58:30.687621"
+    },
+    {
+      "id": 4,
+      "equipment_id": "EQ-BT-004",
+      "name": "Refrigerated High-Speed Centrifuge",
+      "category": "Separation",
+      "location": "Central Lab - Bay 1",
+      "status": "available",
+      "image_url": "",
+      "purpose": "Separates cells, organelles, and precipitates by centrifugal force at controlled temperatures.",
+      "working_principle": "Spins rotor at high RPM to generate relative centrifugal force (RCF), sedimenting denser particles while maintaining 4C to protect thermolabile biomolecules.",
+      "parts_components": [
+        "Brushless motor",
+        "Fixed-angle rotor",
+        "Refrigeration compressor",
+        "Imbalance sensor & lid lock"
+      ],
+      "operating_instructions": [
+        "Pre-cool chamber to 4C",
+        "Balance tubes strictly to within 0.1 g opposite each other",
+        "Secure rotor lid",
+        "Set RPM/RCF and time"
+      ],
+      "applications": [
+        "Plasmid DNA miniprep",
+        "Cell harvesting",
+        "Protein precipitation"
+      ],
+      "safety_precautions": [
+        "NEVER run an unbalanced rotor",
+        "Wait until rotor stops completely before opening lid"
+      ],
+      "maintenance_info": "Inspect rotor for corrosion weekly and lubricate O-rings monthly.",
+      "created_at": "2026-11-24 17:58:30.691614"
+    },
+    {
+      "id": 5,
+      "equipment_id": "EQ-BT-005",
+      "name": "Steam Autoclave",
+      "category": "Sterilization",
+      "location": "Sterilization Room",
+      "status": "maintenance",
+      "image_url": "",
+      "purpose": "Sterilizes culture media, glassware, and biohazard waste using pressurized saturated steam.",
+      "working_principle": "Operates at 121C and 15 psi (103 kPa) for 15-20 minutes, denaturing microbial proteins and destroying bacterial endospores.",
+      "parts_components": [
+        "Pressure vessel",
+        "Safety relief valve",
+        "Pressure & temperature gauges",
+        "Steam exhaust valve"
+      ],
+      "operating_instructions": [
+        "Check distilled water level",
+        "Loosen bottle caps slightly before loading",
+        "Lock door and select 121C / 15 min cycle",
+        "Wait for pressure to reach 0 psi before opening"
+      ],
+      "applications": [
+        "Sterilizing LB/nutrient agar",
+        "Decontaminating biohazard waste",
+        "Glassware sterilization"
+      ],
+      "safety_precautions": [
+        "Wear heat-resistant gloves when unloading",
+        "Never open door while pressure gauge is above zero"
+      ],
+      "maintenance_info": "Perform spore strip biological indicator test monthly.",
+      "created_at": "2026-11-24 17:58:30.694510"
+    },
+    {
+      "id": 6,
+      "equipment_id": "EQ-BT-006",
+      "name": "Laminar Air Flow Cabinet",
+      "category": "Microbiology",
+      "location": "Microbiology Lab",
+      "status": "available",
+      "image_url": "",
+      "purpose": "Provides a sterile, particle-free work surface for aseptic microbiological manipulations.",
+      "working_principle": "Draws room air through a pre-filter and forces it through a HEPA filter (99.97% efficiency at 0.3 um) in a unidirectional laminar flow.",
+      "parts_components": [
+        "HEPA filter",
+        "UV germicidal lamp",
+        "Fluorescent work light",
+        "Stainless steel work deck"
+      ],
+      "operating_instructions": [
+        "Turn off UV lamp and switch on blower 15 min before work",
+        "Wipe deck with 70% ethanol",
+        "Keep airflow grilles unobstructed",
+        "Work at least 6 inches inside the front edge"
+      ],
+      "applications": [
+        "Inoculation & streaking",
+        "Media pouring",
+        "Plant tissue culture"
+      ],
+      "safety_precautions": [
+        "Never expose eyes/skin to UV-C light",
+        "Do not use Bunsen burners carelessly near HEPA filters"
+      ],
+      "maintenance_info": "Certify HEPA filter integrity and airflow velocity annually.",
+      "created_at": "2026-11-24 17:58:30.697517"
+    }
+  ],
+  "classes": [
+    {
+      "id": 1,
+      "name": "B.Sc. Biotechnology - Molecular Biology Lab",
+      "description": "Core molecular biology practicals including PCR, gel electrophoresis, and plasmid isolation.",
+      "academic_year": "2026-2027",
+      "schedule": "Tue & Thu 2:00 PM - 4:30 PM",
+      "class_code": "BT2026MB",
+      "teacher_email": "teacher@aayvagam.edu",
+      "created_at": "2026-11-24 17:58:30.780894",
+      "subject_id": 3,
+      "teacher_id": 2,
+      "subject": 3,
+      "subject_name": "Molecular Biology",
+      "teacher_name": "Dr. Arumugam Sundaram",
+      "student_count": 14
+    },
+    {
+      "id": 2,
+      "name": "batch1",
+      "description": "attend without fail",
+      "academic_year": "2026-2027",
+      "schedule": "mon",
+      "class_code": "6CB21622",
+      "teacher_email": "teacher@aayvagam.edu",
+      "created_at": "2026-11-24 18:31:54.013262",
+      "subject_id": 1,
+      "teacher_id": 2,
+      "subject": 1,
+      "subject_name": "Microbiology",
+      "teacher_name": "Dr. Arumugam Sundaram",
+      "student_count": 14
+    }
+  ],
+  "chemicals": [
+    {
+      "id": 1,
+      "name": "Agarose (Molecular Biology Grade)",
+      "category": "Electrophoresis",
+      "quantity": 450.0,
+      "unit": "g",
+      "min_threshold": 100.0,
+      "storage_location": "Cabinet A2",
+      "expiry_date": "2027-11-24",
+      "hazard_class": "Low Hazard",
+      "safety_info": "",
+      "updated_at": "2026-11-24 17:58:30.796943",
+      "is_low_stock": false
+    },
+    {
+      "id": 2,
+      "name": "10X TAE Buffer",
+      "category": "Buffers",
+      "quantity": 60.0,
+      "unit": "mL",
+      "min_threshold": 100.0,
+      "storage_location": "Shelf B1",
+      "expiry_date": "2027-05-23",
+      "hazard_class": "Irritant",
+      "safety_info": "",
+      "updated_at": "2026-11-24 18:35:52.799347",
+      "is_low_stock": true
+    },
+    {
+      "id": 3,
+      "name": "Taq DNA Polymerase (5 U/uL)",
+      "category": "Enzymes",
+      "quantity": 120.0,
+      "unit": "uL",
+      "min_threshold": 50.0,
+      "storage_location": "-20\u00b0C Freezer 1",
+      "expiry_date": "2026-12-14",
+      "hazard_class": "Biochemical",
+      "safety_info": "",
+      "updated_at": "2026-11-24 17:58:30.807941",
+      "is_low_stock": false
+    },
+    {
+      "id": 4,
+      "name": "Ethanol (70% v/v)",
+      "category": "Solvents",
+      "quantity": 2500.0,
+      "unit": "mL",
+      "min_threshold": 500.0,
+      "storage_location": "Flammable Cabinet",
+      "expiry_date": "2027-12-29",
+      "hazard_class": "Flammable",
+      "safety_info": "",
+      "updated_at": "2026-11-24 17:58:30.814452",
+      "is_low_stock": false
+    },
+    {
+      "id": 5,
+      "name": "Nutrient Agar Powder",
+      "category": "Media",
+      "quantity": 80.0,
+      "unit": "g",
+      "min_threshold": 100.0,
+      "storage_location": "Media Store",
+      "expiry_date": "2027-07-22",
+      "hazard_class": "Standard",
+      "safety_info": "",
+      "updated_at": "2026-11-24 17:58:30.820455",
+      "is_low_stock": true
+    },
+    {
+      "id": 6,
+      "name": "new1",
+      "category": "Buffers",
+      "quantity": 102.0,
+      "unit": "mL",
+      "min_threshold": 50.0,
+      "storage_location": "Shelf A1",
+      "expiry_date": null,
+      "hazard_class": "Standard",
+      "safety_info": "",
+      "updated_at": "2026-11-24 18:35:39.459962",
+      "is_low_stock": false
+    }
+  ],
+  "vivas": [
+    {
+      "id": 1,
+      "question": "Why is Taq polymerase used in PCR instead of E. coli DNA polymerase I?",
+      "answer": "Taq polymerase from Thermus aquaticus is thermostable and retains activity at 95\u00b0C denaturation temperatures, whereas E. coli DNA polymerase denatures.",
+      "difficulty": "easy",
+      "created_by_id": 2,
+      "subject_id": 3,
+      "subject": 3,
+      "subject_name": "Molecular Biology"
+    },
+    {
+      "id": 2,
+      "question": "What does an A260/A280 ratio of 1.8 indicate for a nucleic acid sample?",
+      "answer": "An A260/A280 ratio of ~1.8 indicates pure DNA with minimal protein or phenol contamination.",
+      "difficulty": "medium",
+      "created_by_id": 2,
+      "subject_id": 3,
+      "subject": 3,
+      "subject_name": "Molecular Biology"
+    },
+    {
+      "id": 3,
+      "question": "Why do Gram-positive bacteria appear purple after Gram staining?",
+      "answer": "Their thick, cross-linked peptidoglycan layer shrinks during alcohol treatment, trapping the large crystal violet-iodine complex.",
+      "difficulty": "easy",
+      "created_by_id": 2,
+      "subject_id": 1,
+      "subject": 1,
+      "subject_name": "Microbiology"
+    },
+    {
+      "id": 4,
+      "question": "What is the physical meaning of Km in Michaelis-Menten kinetics?",
+      "answer": "Km is the substrate concentration at which the reaction velocity is half of Vmax, reflecting apparent enzyme-substrate affinity.",
+      "difficulty": "medium",
+      "created_by_id": 2,
+      "subject_id": 2,
+      "subject": 2,
+      "subject_name": "Biochemistry"
+    },
+    {
+      "id": 5,
+      "question": "What is the advantage of Sandwich ELISA over Direct ELISA?",
+      "answer": "Sandwich ELISA uses two antibodies (capture and detection) against different epitopes, providing much higher specificity and sensitivity for complex samples.",
+      "difficulty": "hard",
+      "created_by_id": 2,
+      "subject_id": 6,
+      "subject": 6,
+      "subject_name": "Immunology"
+    }
+  ]
+}

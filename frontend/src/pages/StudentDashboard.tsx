@@ -215,6 +215,26 @@ export const StudentDashboard: React.FC = () => {
                     </div>
                   </form>
                 )}
+
+                {/* Enrolled Classes List */}
+                <div className="pt-4 border-t border-[#E2EAE5] space-y-2">
+                  <div className="flex justify-between items-center">
+                    <h3 className="font-heading font-bold text-sm text-[#17212B]">My Enrolled Cohorts & Labs</h3>
+                    <span className="text-xs text-[#0B8F68] font-bold">{classes.length} Active</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {classes.map((c) => (
+                      <div key={c.id} className="p-3 rounded-xl bg-[#F8FAF9] border border-[#E2EAE5] text-xs space-y-1">
+                        <div className="flex justify-between items-start gap-1">
+                          <span className="font-bold text-[#17212B] line-clamp-1">{c.name}</span>
+                          <span className="font-mono text-[10px] bg-[#D9F8E8] text-[#0B8F68] px-1.5 py-0.5 rounded font-bold shrink-0">{c.class_code}</span>
+                        </div>
+                        <p className="text-[#64748B] text-[11px]">{c.subject_name} • {c.teacher_name}</p>
+                        <p className="text-[#64748B] text-[10px]">🕒 {c.schedule || 'Regular Practical Session'}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
