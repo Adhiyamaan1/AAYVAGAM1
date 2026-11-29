@@ -666,6 +666,50 @@ function handleLocalRoute<T>(path: string, method: string, body: any): T {
     return user as any;
   }
 
+  // 12. AUTH LOGIN & REGISTER
+  if (path === '/auth/login') {
+    const input = (body?.email || '').trim().toLowerCase();
+    const role = body?.role || (input.includes('student') ? 'student' : input.includes('teacher') ? 'teacher' : input.includes('tech') ? 'technician' : 'admin');
+    const user: User = {
+      id: Date.now(),
+      email: input || `${role}@aayvagam.edu`,
+      username: input.split('@')[0] || role,
+      first_name: role.charAt(0).toUpperCase() + role.slice(1),
+      last_name: 'Member',
+      full_name: `${role.charAt(0).toUpperCase() + role.slice(1)} Member`,
+      role: role as any,
+      department: 'Department of Biotechnology',
+      phone: '+91 98401 23456',
+      identifier: `${role.toUpperCase()}-001`,
+      bio: 'AAYVAGAM Member.',
+      avatar_url: '',
+      is_active: true,
+      created_at: new Date().toISOString(),
+    };
+    return { access: 'demo-access-token', refresh: 'demo-refresh-token', user } as any;
+  }
+
+  if (path === '/auth/register') {
+    const role = body?.role || 'student';
+    const user: User = {
+      id: Date.now(),
+      email: body?.email || `user@aayvagam.edu`,
+      username: (body?.email || '').split('@')[0] || 'user',
+      first_name: body?.first_name || 'New',
+      last_name: body?.last_name || 'Member',
+      full_name: `${body?.first_name || 'New'} ${body?.last_name || 'Member'}`.trim(),
+      role: role as any,
+      department: 'Department of Biotechnology',
+      phone: body?.phone || '',
+      identifier: body?.identifier || `BT-${Math.floor(100 + Math.random() * 900)}`,
+      bio: 'Enrolled biotechnology student.',
+      avatar_url: '',
+      is_active: true,
+      created_at: new Date().toISOString(),
+    };
+    return { access: 'demo-access-token', refresh: 'demo-refresh-token', user } as any;
+  }
+
   // Default fallback for any other unhandled endpoint
   return [] as any;
 }

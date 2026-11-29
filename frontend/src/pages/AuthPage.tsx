@@ -52,7 +52,8 @@ export const AuthPage: React.FC = () => {
     try {
       if (mode === 'login') {
         const loggedUser = await login(email, password, role);
-        redirectForRole(loggedUser.role);
+        const targetRole = loggedUser?.role || role;
+        redirectForRole(targetRole);
       } else if (mode === 'register') {
         if (role === 'admin') {
           throw new Error('Administrator accounts cannot be self-registered.');
@@ -65,7 +66,8 @@ export const AuthPage: React.FC = () => {
           role,
           identifier,
         });
-        redirectForRole(created.role);
+        const targetRole = created?.role || role;
+        redirectForRole(targetRole);
       } else {
         if (!issuedToken && !resetToken) {
           const res = await apiFetch<{ detail: string; reset_token?: string }>(
